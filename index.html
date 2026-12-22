@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Joevy HQ">
+<meta name="theme-color" content="#16233d">
+<title>Joevy HQ</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<meta charset="utf-8">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#1d2330;--mute:#7a8191;--line:#e6e8ee;--pri:#1f6feb;--red:#d93b3b;--grn:#1f9d55;--org:#e08a00;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+header{position:sticky;top:0;z-index:5;background:#16233d;color:#fff;padding:12px 14px calc(10px);display:flex;align-items:center;gap:8px}
+header h1{font-size:17px;margin:0;flex:1}
+header button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:10px;padding:7px 11px;font-size:15px}
+#wrap{display:flex;height:calc(100vh - 50px - 62px)}
+#main{flex:1;overflow-y:auto;padding:10px 10px 30px}
+#side{display:none}
+nav{position:fixed;bottom:0;left:0;right:0;height:62px;background:#fff;border-top:1px solid var(--line);display:flex;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;font-size:11px;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav button b{font-size:20px;font-weight:normal}
+nav button.on{color:var(--pri);font-weight:600}
+.sec{margin:14px 4px 6px;font-weight:700;font-size:14px;color:#3b4252;display:flex;justify-content:space-between}
+.sec span{color:var(--mute);font-weight:500}
+.item{background:var(--card);border-radius:12px;padding:10px 12px;margin:6px 0;box-shadow:0 1px 2px rgba(0,0,0,.05);display:flex;gap:10px;align-items:center}
+.item .bd{flex:1;min-width:0}
+.item .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .s{color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.item.sel{outline:2px solid var(--pri)}
+.qb{display:flex;gap:6px}
+.qb a,.qb button{border:0;background:#eef3ff;color:var(--pri);border-radius:10px;padding:8px 10px;font-size:16px;text-decoration:none}
+.qb .wa{background:#e8f8ee;color:var(--grn)}
+.chip{display:inline-block;font-size:12px;padding:2px 8px;border-radius:20px;background:#eef0f4;margin-right:4px}
+.red{color:var(--red)} .grn{color:var(--grn)} .org{color:var(--org)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px}
+.chips button{flex:none;border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 12px;font-size:13px}
+.chips button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:#fff;border-radius:12px;padding:12px}
+.tile .k{font-size:12px;color:var(--mute)} .tile .v{font-size:22px;font-weight:700;margin-top:4px} .tile .m{font-size:12px;color:var(--mute);margin-top:2px}
+.row2{display:flex;justify-content:space-between;background:#fff;padding:10px 12px;border-bottom:1px solid var(--line)}
+.row2:first-child{border-radius:12px 12px 0 0}.row2:last-child{border-radius:0 0 12px 12px;border:0}
+input,select,textarea{font:inherit;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+textarea{min-height:70px}
+.btn{border:0;border-radius:10px;padding:10px 12px;font-size:15px;background:#eef0f4}
+.btn.p{background:var(--pri);color:#fff}.btn.g{background:var(--grn);color:#fff}.btn.r{background:#fdecec;color:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+/* card */
+#card{position:fixed;inset:0;background:var(--bg);z-index:20;overflow-y:auto;display:none;padding-bottom:40px}
+#card .top{position:sticky;top:0;background:#16233d;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:8px;z-index:2}
+#card .top h2{flex:1;margin:0;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#card .top button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:10px;padding:7px 11px;font-size:15px}
+.box{background:#fff;border-radius:12px;padding:12px;margin:10px}
+.box h3{margin:0 0 8px;font-size:13px;color:var(--mute);font-weight:600}
+.pre{white-space:pre-wrap;font-size:14px;line-height:1.45}
+.lbl{font-size:12px;color:var(--mute);margin:8px 0 4px}
+.numl button{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;margin:4px 0;font-size:15px}
+.phone{display:flex;align-items:center;gap:8px;margin:4px 0}
+.phone .no{flex:1;font-size:16px;font-weight:600}
+/* modal */
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40;display:none;align-items:flex-end;justify-content:center}
+#modal .in{background:var(--bg);width:100%;max-width:640px;max-height:90vh;overflow-y:auto;border-radius:16px 16px 0 0;padding:14px 14px 30px}
+#modal h3{margin:4px 0 10px}
+.tpl{background:#fff;border-radius:10px;padding:10px;margin:5px 0}
+.tpl .tt{font-weight:600}.tpl .tx{color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;z-index:60;display:none;font-size:14px}
+#load{text-align:center;color:var(--mute);padding:40px}
+@media (min-width:900px){
+  #main{max-width:48%}
+  #card{display:block;left:48%;top:var(--top,50px);bottom:62px;border-left:1px solid var(--line)}
+  #card:empty::before{content:"← 选一个客户";display:block;color:#999;text-align:center;padding:60px}
+  #card .top .x{display:none}
+  .grid{grid-template-columns:repeat(4,1fr)}
+}
+
+/* 全屏 App：让开上面的时间 / 刘海 */
+header{padding-top:calc(12px + env(safe-area-inset-top))}
+#wrap{height:calc(100vh - 50px - env(safe-area-inset-top) - 62px - env(safe-area-inset-bottom))}
+nav{height:calc(62px + env(safe-area-inset-bottom))}
+#setup{position:fixed;inset:0;z-index:99;background:#16233d;color:#fff;display:none;flex-direction:column;justify-content:center;padding:30px 24px calc(30px + env(safe-area-inset-bottom))}
+#setup h2{margin:0 0 6px;font-size:24px}#setup p{color:#c7cede;font-size:14px;margin:0 0 18px;line-height:1.5}
+#setup label{font-size:13px;color:#c7cede;margin:12px 0 6px;display:block}
+#setup textarea{width:100%;border:0;border-radius:12px;padding:12px;font-size:15px;min-height:54px;font-family:inherit}
+#setup button{margin-top:20px;width:100%;border:0;border-radius:12px;padding:14px;font-size:17px;font-weight:600;background:#f2b630;color:#16233d}
+</style>
+</head>
+<body>
+<div id="setup">
+  <h2>🏠 Joevy HQ</h2>
+  <p>第一次打开，要连接你的 Google Sheet。<br>只要做一次。</p>
+  <label>① App 网址（https://script.google.com/macros/s/…/exec）</label>
+  <textarea id="su_api" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+  <label>② 密码（makeKey 给你的那串）</label>
+  <textarea id="su_key" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+  <button onclick="saveSetup()">连接</button>
+</div>
+
+<header><h1 id="ttl">Joevy HQ</h1><button onclick="newLeadForm()">➕</button><button onclick="load()">⟳</button></header>
+<div id="wrap"><div id="main"><div id="load">载入中…</div></div></div>
+<div id="card"></div>
+<nav id="nav"></nav>
+<div id="modal" onclick="if(event.target===this)closeM()"><div class="in" id="min"></div></div>
+<div id="toast"></div>
+
+<script>
+let D=null, VIEW='today', SEL=null, CARD=null, F={flow:'🟢 Flow 1',proj:'',sales:'',appt:''};
+const WIDE=()=>innerWidth>=900;
+const TABS=[['today','📅','今天'],['appt','📌','APPT'],['flow','🌊','Flow'],['sales','💼','Sales'],['dash','📊','Dashboard'],['find','🔍','找客户']];
+const SALES=['⭐ Potential','🔥 Chase Sales','📄 拿文件','📝 欠文件','📂 做 LOAN','🏦 Submitted（等 approve）','⏳ Waiting List（等 lock）','💰 Booked','✍️ 签单 (Converted)'];
+const PIPE=['🔥 Chase Sales','📄 拿文件','📝 欠文件','📂 做 LOAN','🏦 Submitted（等 approve）','⏳ Waiting List（等 lock）'];
+const CATS=['① 基本资料','② Layout','③ Floor plan + 价钱','④ 约看房','📍 Location','⏰ Reminder','⑤ 📢 Blasting','🙏 Follow up'];
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const h=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CFG={get api(){return localStorage.getItem('hq_api')||''},get key(){return localStorage.getItem('hq_key')||''}};
+async function run(fn,...a){
+  if(!CFG.api||!CFG.key){showSetup();throw new Error('还没连接')}
+  let j;
+  try{
+    const r=await fetch(CFG.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:CFG.key,fn:fn,args:a})});
+    j=await r.json();
+  }catch(e){toast('❌ 连不到，检查网络或 App 网址');throw e}
+  if(!j.ok){
+    toast('❌ '+j.error);
+    if(j.error==='密码不对'){localStorage.removeItem('hq_key');showSetup()}
+    throw new Error(j.error);
+  }
+  return j.data;
+}
+function showSetup(){$('setup').style.display='flex';$('su_api').value=CFG.api;$('su_key').value=''}
+function saveSetup(){
+  const api=$('su_api').value.trim(),key=$('su_key').value.trim();
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(api))return toast('App 网址不对：要 https://script.google.com/macros/s/…/exec');
+  if(key.length<20)return toast('密码太短，检查有没有 copy 完整');
+  localStorage.setItem('hq_api',api);localStorage.setItem('hq_key',key);
+  $('setup').style.display='none';toast('连接中…');load();
+}
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2600)}
+function addDays(iso,n){const d=new Date(iso+'T00:00');d.setDate(d.getDate()+n);return fmtIso(d)}
+function fmtIso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const WK=['日','一','二','三','四','五','六'];
+function fd(iso){if(!iso)return '';const d=new Date(iso.slice(0,10)+'T00:00');return d.getDate()+'/'+(d.getMonth()+1)+' ('+WK[d.getDay()]+')'}
+function ft(iso){if(!iso||iso.length<16)return '';let [H,M]=iso.slice(11,16).split(':').map(Number);const ap=H>=12?'PM':'AM';H=H%12||12;return H+':'+String(M).padStart(2,'0')+' '+ap}
+function digits(p){return String(p||'').split('\n').map(l=>l.replace(/[^0-9]/g,'')).filter(d=>d.length>=9)}
+function users(p){return String(p||'').split('\n').filter(l=>/@/.test(l)).map(l=>l.trim())}
+function pfmt(d){if(!d)return '';if(!d.startsWith('60'))return '+'+d;const x='0'+d.slice(2);return x.length===11?x.slice(0,3)+'-'+x.slice(3,7)+' '+x.slice(7):x.slice(0,3)+'-'+x.slice(3,6)+' '+x.slice(6)}
+function wa(d,t){return 'https://wa.me/'+d+(t?'?text='+encodeURIComponent(t):'')}
+function rowBy(r){return D.rows.find(x=>x.r===r)}
+function first(e){return String(e||'').split('\n').filter(Boolean)[0]||''}
+function cbTime(e){const m=String(e).match(/⏰ Call back \S+ (\d{1,2}:\d{2})/);return m?m[1].padStart(5,'0'):'99'}
+function cleanName(n){return String(n).replace(/\s*[\(（].*?[\)）]\s*/g,'').replace(/^~/,'').trim()}
+
+/* ---------- load ---------- */
+async function load(){$('main').innerHTML='<div id="load">载入中…</div>';D=await run('getData');render();if(SEL)openCard(SEL)}
+function render(){
+  $('nav').innerHTML=TABS.map(t=>`<button class="${VIEW===t[0]?'on':''}" onclick="go('${t[0]}')"><b>${t[1]}</b>${t[2]}</button>`).join('');
+  const v={today:vToday,appt:vAppt,flow:vFlow,sales:vSales,dash:vDash,find:vFind}[VIEW];
+  $('main').innerHTML=v();$('main').scrollTop=0;
+}
+function go(v){VIEW=v;render()}
+
+function item(x,extra){
+  const od=x.d&&x.d<D.today;const d=digits(x.p)[0];
+  return `<div class="item ${SEL===x.r?'sel':''}" onclick="openCard(${x.r})"><div class="bd">
+   <div class="t">${x.fav?'⭐ ':''}${h(x.n)}</div>
+   <div class="s"><span class="chip">${h(x.s)}</span>${h(x.h)}</div>
+   <div class="s">${extra!=null?extra:(x.d?`<span class="${od?'red':''}">📅 ${fd(x.d)}</span> · `:'')+h(first(x.e))}</div></div>
+   <div class="qb" onclick="event.stopPropagation()">${d?`<a href="tel:+${d}">📞</a><a class="wa" target="_blank" href="${wa(d)}">💬</a>`:''}</div></div>`;
+}
+function list(arr,extra){return arr.length?arr.map(x=>item(x,extra&&extra(x))).join(''):'<div class="s" style="padding:6px 8px;color:#999">没有</div>'}
+
+/* ---------- 今天 ---------- */
+function vToday(){
+  const T=D.today,tm=addDays(T,1),act=D.rows.filter(x=>x.s!=='❌ Lost');
+  const cb=act.filter(x=>x.d===T&&/⏰ Call back/.test(x.e)).sort((a,b)=>cbTime(a.e)<cbTime(b.e)?-1:1);
+  const td=act.filter(x=>x.d===T&&!/⏰ Call back/.test(x.e));
+  const od=act.filter(x=>x.d&&x.d<T).sort((a,b)=>a.d<b.d?1:-1);
+  const nw=D.rows.filter(x=>x.ld===T);
+  const ap=D.rows.filter(x=>x.qd&&x.qd.slice(0,10)===T&&!x.qs);
+  const tmr=act.filter(x=>x.d===tm);
+  return `<div class="sec">📌 今天的 APPT<span>${ap.length}</span></div>${list(ap,x=>'🕐 '+ft(x.qd)+' · '+h(x.h))}
+  <div class="sec">⏰ 约好回电<span>${cb.length}</span></div>${list(cb,x=>h(first(x.e)))}
+  <div class="sec">📅 今天要跟进<span>${td.length}</span></div>${list(td)}
+  <div class="sec">🆕 今天新 Lead<span>${nw.length}</span></div>${list(nw)}
+  <div class="sec red">⚠️ 过期还没跟<span>${od.length}</span></div>${list(od.slice(0,80))}
+  <div class="sec">🗓 明天<span>${tmr.length}</span></div>${list(tmr)}`;
+}
+
+/* ---------- APPT ---------- */
+function vAppt(){
+  const T=D.today;const all=D.rows.filter(x=>x.qd);
+  const projs=[...new Set(all.filter(x=>x.qd>=T).map(x=>x.h||'—'))];
+  const pf=x=>!F.appt||(x.h||'—')===F.appt;
+  const up=all.filter(x=>x.qd.slice(0,10)>=T&&!x.qs&&pf(x)).sort((a,b)=>a.qd<b.qd?-1:1);
+  const late=all.filter(x=>x.s==='📌 APPT'&&x.qd.slice(0,10)<T&&!x.qs&&pf(x));
+  const month=T.slice(0,7);const mAll=all.filter(x=>x.qd.slice(0,7)===month&&pf(x));
+  const came=mAll.filter(x=>x.qs==='came').length,ffk=mAll.filter(x=>x.qs==='ffk').length;
+  let html=`<div class="chips"><button class="${!F.appt?'on':''}" onclick="F.appt='';render()">全部项目</button>${projs.map(p=>`<button class="${F.appt===p?'on':''}" onclick="F.appt='${h(p)}';render()">${h(p)}</button>`).join('')}</div>
+  <div class="grid"><div class="tile"><div class="k">这个月 APPT</div><div class="v">${mAll.length}</div></div>
+  <div class="tile"><div class="k">✅ 来了 / ❌ FFK</div><div class="v">${came} / ${ffk}</div></div></div>`;
+  if(late.length)html+=`<div class="sec red">⚠️ 过期还没更新<span>${late.length}</span></div>${list(late,x=>fd(x.qd)+' '+ft(x.qd)+' · '+h(x.h))}`;
+  let cur='';
+  up.forEach(x=>{const m=x.qd.slice(0,7);if(m!==cur){cur=m;html+=`<div class="sec">🗓 ${m.slice(0,4)}年${+m.slice(5)}月<span>${up.filter(y=>y.qd.slice(0,7)===m).length}</span></div>`}
+    html+=item(x,`<b>${fd(x.qd)} ${ft(x.qd)}</b> · ${h(x.h)} · ${h(pfmt(digits(x.p)[0]||''))}`)});
+  if(!up.length)html+='<div class="sec">还没有之后的 APPT</div>';
+  return html;
+}
+
+/* ---------- Flow ---------- */
+function flowRows(){return D.rows.filter(x=>x.fl===F.flow&&(!F.proj||x.h===F.proj)).sort((a,b)=>(a.l||'')<(b.l||'')?-1:1)}
+function vFlow(){
+  const fls=['🟢 Flow 1','🟡 Flow 2','🔴 Flow 3','⚫ Flow 4','🕵️ 同行套 info'];
+  const projs=[...new Set(D.rows.filter(x=>x.fl).map(x=>x.h).filter(Boolean))].slice(0,15);
+  const arr=flowRows();
+  return `<div class="chips">${fls.map(f=>`<button class="${F.flow===f?'on':''}" onclick="F.flow='${f}';render()">${f} (${D.rows.filter(x=>x.fl===f).length})</button>`).join('')}</div>
+  <div class="chips"><button class="${!F.proj?'on':''}" onclick="F.proj='';render()">全部项目</button>${projs.map(p=>`<button class="${F.proj===p?'on':''}" onclick="F.proj='${h(p)}';render()">${h(p)}</button>`).join('')}</div>
+  <div class="btns"><button class="btn p" onclick="blastStart()">📢 Blast 这 ${arr.length} 个</button></div>
+  ${list(arr.slice(0,300),x=>'最后联系 '+(x.l?fd(x.l):'—')+' · '+h(x.ms||'还没发'))}`;
+}
+
+/* ---------- Sales ---------- */
+function vSales(){
+  const arr=D.rows.filter(x=>SALES.includes(x.s)&&(!F.sales||x.s===F.sales)).sort((a,b)=>SALES.indexOf(a.s)-SALES.indexOf(b.s)||((a.d||'9')<(b.d||'9')?-1:1));
+  const sum=arr.reduce((t,x)=>t+x.cm,0);
+  return `<div class="chips"><button class="${!F.sales?'on':''}" onclick="F.sales='';render()">全部</button>${SALES.map(s=>`<button class="${F.sales===s?'on':''}" onclick="F.sales='${s}';render()">${s} (${D.rows.filter(x=>x.s===s).length})</button>`).join('')}</div>
+  <div class="tile" style="margin-bottom:6px"><div class="k">这里的佣金（估计）</div><div class="v">RM ${Math.round(sum).toLocaleString()}</div></div>
+  ${list(arr,x=>(x.cm?'💰 RM'+Math.round(x.cm).toLocaleString()+' · ':'')+(x.d?`<span class="${x.d<D.today?'red':''}">📅 ${fd(x.d)}</span> · `:'')+h(first(x.e)))}`;
+}
+
+/* ---------- Dashboard ---------- */
+function vDash(){
+  const T=D.today,M=T.slice(0,7),R=D.rows,cnt=s=>R.filter(x=>x.s===s),cm=a=>Math.round(a.reduce((t,x)=>t+x.cm,0));
+  const pipe=R.filter(x=>PIPE.includes(x.s)),closed=R.filter(x=>x.s==='💰 Booked'||/签单/.test(x.s));
+  const due=R.filter(x=>x.d===T&&x.s!=='❌ Lost').length,od=R.filter(x=>x.d&&x.d<T&&x.s!=='❌ Lost').length;
+  const tile=(k,v,m)=>`<div class="tile"><div class="k">${k}</div><div class="v">${v}</div>${m?`<div class="m">${m}</div>`:''}</div>`;
+  const mBk=R.filter(x=>x.bk.slice(0,7)===M);
+  return `<div class="sec">今天</div><div class="grid">
+   ${tile('📅 今天跟进',due)}${tile('⚠️ 过期',od)}${tile('🆕 今天新 Lead',R.filter(x=>x.ld===T).length)}${tile('📌 今天 APPT',R.filter(x=>x.qd&&x.qd.slice(0,10)===T&&!x.qs).length)}</div>
+  <div class="sec">💼 Sales 进度</div>
+  ${PIPE.map(s=>`<div class="row2"><span>${s}</span><b>${cnt(s).length} · RM ${cm(cnt(s)).toLocaleString()}</b></div>`).join('')}
+  <div class="row2"><span><b>追着的佣金总数</b></span><b class="grn">${pipe.length} · RM ${cm(pipe).toLocaleString()}</b></div>
+  <div class="row2"><span>⭐ Potential</span><b>${cnt('⭐ Potential').length}</b></div>
+  <div class="row2"><span>💰 已成交（Booked + 签单）</span><b class="grn">${closed.length} · RM ${cm(closed).toLocaleString()}</b></div>
+  <div class="sec">这个月（${+M.slice(5)}月）</div><div class="grid">
+   ${tile('🆕 新 Lead',R.filter(x=>x.ld.slice(0,7)===M).length)}${tile('📌 APPT',R.filter(x=>x.qd.slice(0,7)===M).length)}
+   ${tile('👀 来看了',R.filter(x=>x.qd.slice(0,7)===M&&x.qs==='came').length)}${tile('💰 Booked',mBk.length,'RM '+cm(mBk).toLocaleString())}</div>
+  <div class="sec">🌊 Flow</div><div class="grid">${['🟢 Flow 1','🟡 Flow 2','🔴 Flow 3','⚫ Flow 4'].map(f=>tile(f,R.filter(x=>x.fl===f).length)).join('')}</div>`;
+}
+
+/* ---------- 找客户 ---------- */
+let Q='';
+function vFind(){
+  return `<input id="q" placeholder="打名字 / 号码 / @username" value="${h(Q)}" oninput="Q=this.value;$('res').innerHTML=findRes()" autocomplete="off">
+  <div id="res">${findRes()}</div>`;
+}
+function findRes(){
+  const q=Q.trim().toLowerCase();
+  if(!q){const f=D.rows.filter(x=>x.fav);return `<div class="sec">⭐ 收藏<span>${f.length}</span></div>${list(f)}`}
+  const qd=q.replace(/[^0-9]/g,'');
+  const r=D.rows.filter(x=>x.n.toLowerCase().includes(q)||x.p.toLowerCase().includes(q)||(qd.length>=4&&x.p.replace(/[^0-9]/g,'').includes(qd.replace(/^0/,''))));
+  return `<div class="sec">结果<span>${r.length}</span></div>${list(r.slice(0,60))}`;
+}
+
+/* ---------- 客户卡 ---------- */
+async function openCard(r){
+  SEL=r;if(!WIDE())$('card').style.display='block';
+  $('card').innerHTML='<div id="load">载入中…</div>';
+  document.querySelectorAll('.item').forEach(e=>e.classList.remove('sel'));
+  const x=rowBy(r);CARD=await run('getRow',r,x?x.n:'');CARD._nums=CARD.nums||'';
+  drawCard();
+}
+function closeCard(){$('card').style.display='none';SEL=null}
+function drawCard(){
+  const c=CARD,ds=digits(c.p),us=users(c.p),T=D.today;
+  const projs=[...new Set(D.templates.map(t=>t.p).filter(p=>p!=='_通用').concat(c.h?[c.h]:[]))];
+  $('card').innerHTML=`<div class="top"><button class="x" onclick="closeCard()">‹</button><h2>${h(c.n)}</h2><button onclick="act('fav')">${c.fav?'⭐':'☆'}</button></div>
+  <div class="box">${ds.map(d=>`<div class="phone"><span class="no">${pfmt(d)}</span><div class="qb"><a href="tel:+${d}">📞</a><a class="wa" target="_blank" href="${wa(d)}">💬</a></div></div>`).join('')}
+   ${us.map(u=>`<div class="phone"><span class="no">${h(u)}</span><span class="s" style="color:#999">username</span></div>`).join('')}
+   <div class="btns"><button class="btn p" onclick="tplPick()">📨 发 Template</button><button class="btn" onclick="apptForm()">📌 ${c.s==='📌 APPT'?'改期':'约 APPT'}</button></div>
+   ${c.q?`<div class="lbl">APPT</div><div><b>${h(c.q)}</b></div>${c.s==='📌 APPT'?`<div class="btns"><button class="btn g" onclick="apptRes('came')">✅ 来了</button><button class="btn r" onclick="apptRes('ffk')">❌ FFK</button><button class="btn" onclick="apptRes('cancel')">✖️ 取消</button></div>`:''}`:''}
+  </div>
+  <div class="box"><h3>这次联系的结果</h3>
+   <div class="btns"><button class="btn" onclick="act('approach')">📞 Approach +1</button><button class="btn" onclick="act('npu')">📵 NPU +1</button><button class="btn" onclick="act('noreply')">🙈 No reply +1</button><button class="btn" onclick="cbForm()">⏰ 晚点再打</button></div>
+   <div class="lbl">💬 客户回复了什么（写进个人资料）</div>
+   <textarea id="rm" placeholder="例：要 2-storey end lot，下个月才有空看"></textarea>
+   <div class="btns"><button class="btn p" onclick="addRemark()">加进去</button></div>
+  </div>
+  <div class="box"><h3>Status · 跟进</h3>
+   <select id="st">${D.statuses.map(s=>`<option ${s===c.s?'selected':''}>${h(s)}</option>`).join('')}</select>
+   <div class="lbl">下次跟进</div><input type="date" id="nx" value="${c.d}">
+   <div class="btns">${[['明天',1],['3 天',3],['1 星期',7],['2 星期',14],['1 个月',30]].map(q=>`<button class="btn" onclick="$('nx').value='${addDays(T,q[1])}'">${q[0]}</button>`).join('')}<button class="btn" onclick="$('nx').value=''">清空</button></div>
+   <div class="lbl">下一步</div><textarea id="sp">${h(c.e)}</textarea>
+   <div class="lbl">主力项目</div><select id="pj"><option></option>${projs.map(p=>`<option ${p===c.h?'selected':''}>${h(p)}</option>`).join('')}</select>
+   <div class="lbl">号码 & 回应（按一下换：⚫ 没联系 → ✅ 有回 → ⏳ 没回 → ❌ Block）</div>
+   <div class="numl" id="nl">${numsHtml()}</div>
+   <div class="btns"><button class="btn p" style="flex:1" onclick="save()">💾 保存</button></div>
+  </div>
+  <div class="box"><h3>个人资料</h3><div class="pre">${h(c.prof)||'<span style="color:#999">—</span>'}</div></div>
+  <div class="box"><h3>看过 / 发过的项目 · 📨 ${h(c.ms||'')}</h3><div class="pre">${h(c.seen)||'—'}</div></div>
+  <div class="box"><h3>资料</h3><div class="pre">${[
+    ['Lead 来源',c.f.replace(/\n/g,' · ')],['种族',c.race],['类型',c.type],['区域',c.area],['预算',c.budget],['目的',c.purpose],['贷款',c.loan],
+    ['全名',c.full],['Flow',c.fl],['最后联系',c.l?fd(c.l):''],['FFK / NPU / Approach',c.w+' / '+c.x+' / '+c.y],['佣金',c.cm?'RM '+Math.round(c.cm).toLocaleString():''],['MASTER 行',c.r]
+   ].filter(a=>String(a[1]).trim()).map(a=>`<span style="color:#888">${a[0]}：</span>${h(a[1])}`).join('\n')}</div></div>`;
+}
+const CYC=['⚫','✅','⏳','❌'];
+function numsHtml(){return (CARD._nums||'').split('\n').filter(Boolean).map((l,i)=>`<button onclick="cyc(${i})">${h(l)}</button>`).join('')}
+function cyc(i){const ls=CARD._nums.split('\n');const m=ls[i].match(/^(\S+)\s/);const cur=m?CYC.indexOf(m[1]):-1;const nx=CYC[(cur+1)%CYC.length];ls[i]=cur>=0?ls[i].replace(m[1],nx):nx+' '+ls[i];CARD._nums=ls.join('\n');$('nl').innerHTML=numsHtml()}
+
+async function act(a,p){
+  const c=CARD;toast('保存中…');
+  const o=await run('doAction',c.r,c.n,a,p||{});
+  CARD=o;CARD._nums=o.nums;const i=D.rows.findIndex(x=>x.r===o.r);if(i>=0)D.rows[i]=Object.assign(D.rows[i],o);
+  drawCard();if(!WIDE()||true)render();toast('✅ 已更新 Google Sheet');
+}
+function save(){act('update',{status:$('st').value,next:$('nx').value,step:$('sp').value,proj:$('pj').value,nums:CARD._nums})}
+function addRemark(){const t=$('rm').value.trim();if(!t)return toast('先写客户回复');act('remark',{text:t})}
+
+/* ---------- 弹窗 ---------- */
+function openM(html){$('min').innerHTML=html;$('modal').style.display='flex'}
+function closeM(){$('modal').style.display='none'}
+function cbForm(){openM(`<h3>⏰ 晚点再打</h3><div class="lbl">日期</div><input type="date" id="cd" value="${D.today}">
+  <div class="lbl">时间</div><input type="time" id="ct" value="${new Date(Date.now()+3600e3).toTimeString().slice(0,5)}">
+  <div class="lbl">备注（例：在开车 / 开会）</div><input id="cn">
+  <div class="btns"><button class="btn p" onclick="closeM();act('callback',{date:$('cd').value,time:$('ct').value,note:$('cn').value})">设定</button><button class="btn" onclick="closeM()">取消</button></div>`)}
+function apptForm(){const c=CARD;const projs=[...new Set(D.templates.map(t=>t.p).filter(p=>p!=='_通用').concat(c.h?[c.h]:[]))];
+  const d0=c.qd&&!c.qs?c.qd.slice(0,10):addDays(D.today,1),t0=c.qd&&!c.qs?c.qd.slice(11,16):'11:00';
+  openM(`<h3>📌 ${c.s==='📌 APPT'?'改期':'约 APPT'} · ${h(c.n)}</h3><div class="lbl">日期</div><input type="date" id="ad" value="${d0}">
+  <div class="lbl">时间</div><input type="time" id="at" value="${t0}">
+  <div class="lbl">项目</div><select id="ap">${projs.map(p=>`<option ${p===(c.h||'Selayang Mulia')?'selected':''}>${h(p)}</option>`).join('')}</select>
+  <div class="s" style="color:#888;margin-top:8px">会自动：Status → 📌 APPT · APPT 栏 · 下次跟进 = 前一天 · Google Calendar 开 / 改 event</div>
+  <div class="btns"><button class="btn p" onclick="closeM();act('appt',{date:$('ad').value,time:$('at').value,proj:$('ap').value})">确定</button><button class="btn" onclick="closeM()">取消</button></div>`)}
+function apptRes(r){const t={came:'✅ 客户来了？Status → 👀 Viewed',ffk:'❌ FFK？FFK +1，Status → 💬 Engaged',cancel:'✖️ 取消这个 APPT？'}[r];if(confirm(t))act('apptResult',{result:r})}
+
+/* ---------- Template ---------- */
+let TF='';
+function folders(){return [...new Set(D.templates.map(t=>t.p).filter(p=>p!=='_通用'))]}
+function tplPick(){TF=folders().includes(CARD.h)?CARD.h:(TF||folders()[0]||'');drawTpl()}
+function drawTpl(){
+  const ts=D.templates.filter(t=>(t.p===TF||t.p==='_通用')&&!/Calendar 地点/.test(t.c));
+  const cats=[...new Set(CATS.concat(ts.map(t=>t.c)))].filter(c=>ts.some(t=>t.c===c));
+  openM(`<h3>📨 发 Template · ${h(CARD.n)}</h3>
+  <div class="chips">${folders().map(f=>`<button class="${f===TF?'on':''}" onclick="TF='${h(f)}';drawTpl()">📁 ${h(f)}</button>`).join('')}</div>
+  ${cats.map(c=>`<div class="sec">${h(c)}</div>`+ts.filter(t=>t.c===c).map(t=>{const i=D.templates.indexOf(t);return `<div class="tpl" onclick="tplShow(${i})"><div class="tt">${h(t.t)}</div><div class="tx">${t.x?h(t.x):'（还没有内容，去 📨 Templates tab 贴上）'}</div></div>`}).join('')).join('')}
+  ${!ts.length?'<div class="s">这个文件夹还没有 template</div>':''}`)}
+function fill(x,proj){const c=CARD;const q=c.qd?(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(c.qd.slice(0,10)+'T00:00').getDay()]+' '+fd(c.qd).split(' ')[0]+', '+ft(c.qd)):'';
+  const place=(D.templates.find(t=>t.p===proj&&/Calendar 地点/.test(t.c))||{}).x||proj;
+  return x.replace(/\{名字\}/g,cleanName(c.n)).replace(/\{项目\}/g,proj).replace(/\{APPT时间\}/g,q).replace(/\{地点\}/g,place)}
+function tplShow(i){const t=D.templates[i];const proj=t.p==='_通用'?(CARD.h||TF):t.p;const txt=fill(t.x,proj);const ds=digits(CARD.p);
+  openM(`<h3>${h(t.t)}</h3><textarea id="tx" style="min-height:200px">${h(txt)}</textarea>
+  <div class="btns">${ds.map(d=>`<a class="btn g" style="text-decoration:none" target="_blank" href="#" onclick="this.href=wa('${d}',$('tx').value)">💬 WhatsApp ${pfmt(d)}</a>`).join('')}
+   <button class="btn" onclick="copyTx()">📋 Copy</button></div>
+  <div class="btns"><button class="btn p" style="flex:1" onclick="closeM();act('sent',{proj:'${h(proj)}',cat:'${h(t.c)}',title:'${h(t.t).replace(/'/g,'')}'})">✅ 已发 → 记录（Approach +1）</button></div>
+  <div class="btns"><button class="btn" onclick="drawTpl()">‹ 回去</button></div>
+  <div class="s" style="color:#888">海报 / 视频 / 图片要在 WhatsApp 里自己加上</div>`)}
+function copyTx(){const e=$('tx');e.select();try{document.execCommand('copy');toast('📋 已 copy')}catch(_){toast('请长按自己 copy')}}
+
+/* ---------- Blast ---------- */
+let BQ=[],BI=0,BT=null;
+function blastStart(){BQ=flowRows().filter(x=>digits(x.p).length);if(!BQ.length)return toast('没有可以 WhatsApp 的号码');
+  const proj=F.proj||folders()[0];const ts=D.templates.filter(t=>(t.p===proj||t.p==='_通用')&&t.x&&!/Calendar 地点/.test(t.c));
+  openM(`<h3>📢 Blast ${h(F.flow)} · ${BQ.length} 个</h3><div class="lbl">选 template（📁 ${h(proj)}）</div>
+  ${ts.map(t=>`<div class="tpl" onclick="BT=D.templates[${D.templates.indexOf(t)}];BI=0;blastShow()"><div class="tt">${h(t.c)} · ${h(t.t)}</div><div class="tx">${h(t.x)}</div></div>`).join('')||'<div class="s">这个项目还没有有内容的 template</div>'}`)}
+function blastShow(){if(BI>=BQ.length){closeM();toast('🎉 Blast 完成');return}
+  const x=BQ[BI];CARD=x;const proj=BT.p==='_通用'?(x.h||F.proj):BT.p;const txt=fill(BT.x,proj);const d=digits(x.p)[0];
+  openM(`<h3>📢 ${BI+1} / ${BQ.length} · ${h(x.n)}</h3><div class="s">${h(x.s)} · ${h(x.h)} · 最后联系 ${x.l?fd(x.l):'—'}</div>
+  <textarea id="tx" style="min-height:160px">${h(txt)}</textarea>
+  <div class="btns"><a class="btn g" style="text-decoration:none" target="_blank" href="#" onclick="this.href=wa('${d}',$('tx').value)">💬 WhatsApp ${pfmt(d)}</a></div>
+  <div class="btns"><button class="btn p" onclick="blastDone()">✅ 已发，下一个</button><button class="btn" onclick="BI++;blastShow()">⏭ 跳过</button><button class="btn r" onclick="closeM()">结束</button></div>`)}
+async function blastDone(){const x=BQ[BI];const proj=BT.p==='_通用'?(x.h||F.proj):BT.p;
+  const o=await run('doAction',x.r,x.n,'sent',{proj:proj,cat:BT.c,title:BT.t});const i=D.rows.findIndex(y=>y.r===o.r);if(i>=0)Object.assign(D.rows[i],o);
+  BI++;blastShow()}
+
+/* ---------- 新 Lead ---------- */
+function newLeadForm(){const projs=folders();
+  openM(`<h3>➕ 新 Lead</h3><div class="lbl">名字</div><input id="nn">
+  <div class="lbl">号码 / @username（一行一个）</div><textarea id="np" style="min-height:50px" placeholder="60123456789"></textarea>
+  <div class="lbl">平台</div><select id="nf"><option>Instagram</option><option>Facebook</option><option>TikTok</option><option>小红书</option><option>其他</option></select>
+  <div class="lbl">项目</div><select id="nj">${projs.map(p=>`<option>${h(p)}</option>`).join('')}</select>
+  <div class="lbl">Lead 日期</div><input type="date" id="nd" value="${D.today}">
+  <div class="lbl">客户说了什么（可空）</div><textarea id="nr" style="min-height:50px"></textarea>
+  <div class="btns"><button class="btn p" onclick="saveLead()">加进 MASTER</button><button class="btn" onclick="closeM()">取消</button></div>
+  <div class="s" style="color:#888">Lead 来源会自动写：Sean Ads / 平台 / 项目 / 日期（小红书就不写 Sean Ads）</div>`)}
+async function saveLead(){const p={name:$('nn').value.trim(),phone:$('np').value.trim(),platform:$('nf').value,proj:$('nj').value,date:$('nd').value,reply:$('nr').value.trim()};
+  if(!p.name||!p.phone)return toast('名字和号码要填');closeM();toast('检查重复…');
+  const o=await run('newLead',p);
+  if(o.dup){toast('⚠️ 已经有了：MASTER 第 '+o.row.r+' 行')}else{D.rows.push(o.row);toast('✅ 加好了：第 '+o.row.r+' 行')}
+  openCard(o.row.r)}
+
+function setTop(){document.documentElement.style.setProperty('--top',document.querySelector('header').getBoundingClientRect().bottom+'px')}
+addEventListener('resize',setTop);setTop();
+if(CFG.api&&CFG.key)load();else showSetup();
+</script>
+</body>
+</html>
